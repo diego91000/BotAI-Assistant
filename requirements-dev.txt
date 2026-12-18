@@ -1,0 +1,2 @@
+# Pour tester le découpage seul : python -m pip install -r requirements-dev.txt
+pytest
