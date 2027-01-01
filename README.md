@@ -23,7 +23,7 @@ seulement s'il ne contient aucun cycle de longueur impaire.
 Sources : graphes.md
 ```
 
-Sans identifiants, le programme ne s'arrête pas : il bascule en **mode recherche
+Par défaut, sans identifiants Anthropic, le programme ne s'arrête pas : il bascule en **mode recherche
 seule** et affiche les passages retrouvés. La partie coûteuse — l'indexation et
 la recherche — tourne entièrement en local.
 
@@ -71,6 +71,24 @@ python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### Répondre en local avec Ollama
+
+Après l'installation d'Ollama, télécharge une fois le modèle sur la machine
+où tu lances Python. Avec le serveur local en marche (`ollama serve`), essaie :
+
+```bash
+ollama pull llama3.2:1b
+BOTAI_FOURNISSEUR=ollama python ask.py "c'est quoi un graphe biparti ?"
+```
+
+Pour un autre modèle local, définis `BOTAI_MODELE_OLLAMA` avec un nom indiqué
+par `ollama list`. Le script interroge `127.0.0.1:11434` sans clé Anthropic.
+Si Ollama ne répond pas ou si le modèle manque, tu obtiens les passages
+retrouvés sans nouvel essai chez Anthropic. Pour interdire aussi les modèles
+cloud côté serveur, lance Ollama avec `OLLAMA_NO_CLOUD=1`.
+
+### Répondre avec Anthropic (par défaut)
+
 L'authentification passe par le profil OAuth local de la CLI Anthropic, ce qui
 évite de manipuler une clé :
 
@@ -91,7 +109,8 @@ Ce qui marche :
 - embeddings locaux et base ChromaDB persistante
 - recherche sémantique avec attribution des sources
 - réindexation idempotente
-- mode dégradé sans identifiants
+- génération locale avec Ollama ou distante avec Anthropic
+- recherche seule si le fournisseur choisi est indisponible
 
 Ce qui n'y est pas encore, et que je sais manquant :
 
