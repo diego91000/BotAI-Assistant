@@ -1,8 +1,8 @@
 """Base vectorielle : embeddings locaux + ChromaDB persistant.
 
 Le modèle d'embedding tourne en local (sentence-transformers), donc l'indexation
-ne coûte rien et ne sort pas de la machine. Seule la génération de la réponse
-appelle un modèle distant.
+ne coûte rien et ne sort pas de la machine. La génération de la réponse peut
+utiliser un modèle local ou distant.
 """
 import hashlib
 
